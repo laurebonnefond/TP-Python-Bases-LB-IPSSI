@@ -1,20 +1,34 @@
 import socket
-import threading
 
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-
 client.connect(("127.0.0.1", 6000))
 
-while True:
-    message = input("Vous : ")
+fichier = client.makefile("r", encoding="utf-8")
 
-    if message == "quit":
-        break
 
-    client.sendall(message.encode("utf-8"))
+def recevoir_jusqua_invite():
+    while True:
+        ligne = fichier.readline()
 
-    reponse = client.recv(1024)
-    print("Serveur :", reponse.decode("utf-8"))
+        if not ligne:
+            return False
 
-client.close()
-print("Connexion fermée.")
+        ligne = ligne.rstrip("\n")
+        print("Serveur :", ligne)
+
+        if ligne.endswith(">"):
+            return True
+
+
+try:
+    while recevoir_jusqua_invite():
+        reponse = input("Vous : ")
+        client.sendall((reponse + "\n").encode("utf-8"))
+
+except (ConnectionError, OSError):
+    print("Connexion interrompue.")
+
+finally:
+    fichier.close()
+    client.close()
+    print("Connexion fermée.")
