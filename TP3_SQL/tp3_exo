@@ -1,1 +1,60 @@
+--Exercice 1 – Retrouver Muriel avec son mot de passe SHA1
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+SELECT *
+FROM client
+WHERE prenom = 'Muriel'
+AND password = encode(digest('test11', 'sha1'), 'hex');
+
+
+--Exercice 2 – Produits présents sur plusieurs commandes
+SELECT
+    nom,
+    COUNT(commande_id) AS nombre_commandes
+FROM commande_ligne
+GROUP BY nom
+HAVING COUNT(DISTINCT commande_id) > 1;
+
+
+-- exercice 3 : ajouter une colonne qui liste les identifiants
+-- des commandes associées à chaque produit.
+SELECT
+    nom,
+    COUNT(DISTINCT commande_id) AS nombre_commandes,
+    STRING_AGG(commande_id::TEXT, ', ') AS liste_commandes
+FROM commande_ligne
+GROUP BY nom
+HAVING COUNT(DISTINCT commande_id) > 1;
+
+-- Exercice 4 — Calculer le prix total de chaque ligne
+UPDATE commande_ligne
+SET prix_total = quantite * prix_unitaire;
+
+--Exercice 5 — Calculer le montant de chaque commande
+SELECT
+    c.id,
+    c.date_achat,
+    cl.prenom,
+    cl.nom,
+    SUM(l.prix_total) AS montant_total
+FROM commande c
+INNER JOIN client cl ON c.client_id = cl.id
+INNER JOIN commande_ligne l ON l.commande_id = c.id
+GROUP BY c.id, c.date_achat, cl.prenom, cl.nom;
+
+--Exercice 6 — Enregistrer le montant total dans la table commande
+UPDATE commande c
+SET cache_prix_total = (
+    SELECT SUM(l.prix_total)
+    FROM commande_ligne l
+    WHERE l.commande_id = c.id
+);
+
+--Exercice 7 — Total des commandes par mois
+SELECT
+    DATE_TRUNC('month', date_achat) AS mois,
+    SUM(cache_prix_total) AS total_mensuel
+FROM commande
+GROUP BY DATE_TRUNC('month', date_achat)
+ORDER BY mois;
 
