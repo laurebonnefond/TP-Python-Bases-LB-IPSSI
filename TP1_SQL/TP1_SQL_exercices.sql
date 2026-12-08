@@ -38,6 +38,26 @@ WHERE customer.city != salesman.city
   AND salesman.commission > 0.12;
 
 
+-- EXERCICE 4 : Détails d'une commande
+-- Jointure de trois tables : orders, customer et salesman
+
+SELECT
+    orders.ord_no,
+    orders.ord_date,
+    orders.purch_amt,
+    customer.cust_name AS nom_client,
+    customer.grade,
+    salesman.name AS nom_vendeur,
+    salesman.commission
+
+FROM orders
+
+INNER JOIN customer
+    ON orders.customer_id = customer.customer_id
+
+INNER JOIN salesman
+    ON orders.salesman_id = salesman.salesman_id;
+
 
 -- =====================================
 -- Exercices non officiels
