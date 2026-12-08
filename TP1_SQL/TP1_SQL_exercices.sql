@@ -21,6 +21,23 @@ WHERE purch_amt BETWEEN 500 AND 4000
 
 
 
+  -- EXERCICE 3
+-- Trouver les clients dont le vendeur habite dans une ville différente
+-- et dont la commission est supérieure à 12 %
+
+SELECT
+    customer.cust_name AS nom_client,
+    customer.city AS ville_client,
+    salesman.name AS vendeur,
+    salesman.city AS ville_vendeur,
+    salesman.commission
+FROM customer
+INNER JOIN salesman
+    ON customer.salesman_id = salesman.salesman_id
+WHERE customer.city != salesman.city
+  AND salesman.commission > 0.12;
+
+
 
 -- =====================================
 -- Exercices non officiels
