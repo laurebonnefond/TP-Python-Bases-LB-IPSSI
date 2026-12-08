@@ -1,3 +1,30 @@
+
+-- =====================================
+-- TP1 SQL : ENONCE OFFICIEL
+-- =====================================
+
+-- EXERCICE 1
+-- Vendeurs de Paris ou de Rome
+SELECT name, commission
+FROM salesman
+WHERE city IN ('Paris', 'Rome');
+
+
+--EXERCICE2
+--sélectionner les commandes comprises entre 500 et 4 000 (les valeurs de début et de fin sont incluses).
+--Exclure les commandes pour les montants 948,50 et 1983,43.
+
+SELECT ord_no, purch_amt, ord_date, customer_id, salesman_id
+FROM orders
+WHERE purch_amt BETWEEN 500 AND 4000
+  AND purch_amt NOT IN (948.50, 1983.43);
+
+
+
+
+-- =====================================
+-- Exercices non officiels
+-- =====================================
 -- Exercice 1 : Afficher le nom, la ville et le grade
 -- des clients habitant à New York.
 
