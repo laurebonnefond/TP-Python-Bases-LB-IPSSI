@@ -5,7 +5,7 @@ Découvrir et pratiquer les requêtes SQL sur les tables `customer`, `salesman` 
 
 ## Fichiers
 - `donnees_postgresql.sql` : création et alimentation des trois tables (8 clients, 6 vendeurs, 12 commandes dans le jeu initial).
-- `TP1_SQL_exercices.sql` : six exercices officiels, vérification des clients sans commande et exercices supplémentaires.
+- `TP1_SQL_exercices.sql` : six exercices officiels et vérification des clients sans commande.
 
 ## Exécution
 Dans pgAdmin, sélectionner une base dédiée, exécuter le script de données si nécessaire, puis sélectionner et exécuter les requêtes du fichier d'exercices.
