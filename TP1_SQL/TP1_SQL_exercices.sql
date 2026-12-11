@@ -5,7 +5,7 @@
 
 -- EXERCICE 1
 -- Vendeurs de Paris ou de Rome
-SELECT name, commission
+SELECT salesman_id, name, city, commission
 FROM salesman
 WHERE city IN ('Paris', 'Rome');
 
@@ -58,6 +58,41 @@ INNER JOIN customer
 INNER JOIN salesman
     ON orders.salesman_id = salesman.salesman_id;
 
+
+-- EXERCICE 5 : jointure des trois tables
+-- USING fusionne les colonnes identifiantes communes.
+-- Les deux villes sont distinctes : client et vendeur.
+
+SELECT
+    salesman_id, customer_id, ord_no, purch_amt, ord_date,
+    customer.cust_name, customer.city AS ville_client,
+    customer.grade, salesman.name AS vendeur,
+    salesman.city AS ville_vendeur, salesman.commission
+FROM orders
+JOIN customer USING (customer_id, salesman_id)
+JOIN salesman USING (salesman_id);
+
+-- EXERCICE 6 : rapport des commandes par date
+
+SELECT
+    c.cust_name,
+    c.city,
+    o.ord_no,
+    o.ord_date,
+    o.purch_amt
+FROM customer AS c
+LEFT JOIN orders AS o
+    ON c.customer_id = o.customer_id
+ORDER BY o.ord_date ASC;
+
+-- Verification : clients sans commande
+-- Resultat observe dans pgAdmin : 0 ligne.
+
+SELECT c.cust_name
+FROM customer AS c
+LEFT JOIN orders AS o
+    ON c.customer_id = o.customer_id
+WHERE o.ord_no IS NULL;
 
 -- =====================================
 -- Exercices non officiels
